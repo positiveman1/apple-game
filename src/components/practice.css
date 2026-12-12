@@ -1,0 +1,135 @@
+/* 세로셈 연습 페이지의 모양 (기본 모양은 style.css 에서 가져온다) */
+
+.hint {
+    font-size: 24px;
+    color: #8b5a2b;
+    margin: 0 0 16px;
+}
+
+/* ----- 세로셈 판 ----- */
+.board {
+    /* 칸 하나의 크기. 화면이 좁으면 자동으로 줄어든다 (--columns 는 practice.js 가 정해 준다) */
+    --size: min(80px, calc((100vw - 48px) / var(--columns, 4) - 8px));
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 4), var(--size));
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 16px;
+}
+
+/* 숫자와 부호 */
+.cell {
+    height: var(--size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Consolas, "Malgun Gothic", monospace;
+    font-size: calc(var(--size) * 0.8);
+}
+
+/* 숫자 줄과 답 줄 사이의 가로줄 */
+.line {
+    grid-column: 1 / -1;
+    border-top: 6px solid #333;
+}
+
+/* 눌러서 숫자를 넣는 칸 */
+.box {
+    height: var(--size);
+    border: 4px solid #d2691e;
+    border-radius: 16px;
+    background: white;
+    font-family: Consolas, "Malgun Gothic", monospace;
+    font-size: calc(var(--size) * 0.65);
+    cursor: pointer;
+    padding: 0;
+}
+
+.box:active {
+    transform: scale(0.94);
+}
+
+/* 받아올림·받아내림 메모 칸: 작고 흐리게 */
+.box.memo {
+    justify-self: center;
+    width: calc(var(--size) * 0.7);
+    height: calc(var(--size) * 0.7);
+    border: 3px dashed #aaa;
+    border-radius: 12px;
+    font-size: calc(var(--size) * 0.45);
+    color: #666;
+    background: #fffdf0;
+}
+
+.box.right {
+    background: #c8f7c5;
+}
+
+.box.wrong {
+    background: #ffd6d6;
+}
+
+/* 확인한 뒤에는 칸을 더 못 바꾼다 */
+.board.locked .box {
+    cursor: default;
+}
+
+/* ----- 확인 / 다음 문제 버튼 ----- */
+.action {
+    font-size: 36px;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 24px;
+    background: #ffb300;
+    cursor: pointer;
+}
+
+.action:active {
+    transform: scale(0.95);
+}
+
+/* ----- 숫자판 (대화상자) ----- */
+#keypad {
+    border: 4px solid #d2691e;
+    border-radius: 24px;
+    background: #fff8dc;
+    padding: 0;
+}
+
+#keypad::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.keypad-inner {
+    padding: 20px;
+}
+
+#keypad-title {
+    font-size: 28px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.keypad-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 88px);
+    gap: 12px;
+}
+
+.keypad-buttons button {
+    height: 88px;
+    font-size: 44px;
+    border: 4px solid #d2691e;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+}
+
+.keypad-buttons button:active {
+    transform: scale(0.92);
+}
+
+.keypad-buttons button.small {
+    font-size: 24px;
+}

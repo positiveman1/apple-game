@@ -1,0 +1,125 @@
+/* 화면의 모양을 정하는 파일 */
+body {
+    font-family: "Malgun Gothic", sans-serif;
+    text-align: center;
+    background: #fff8dc;
+    margin: 0;
+    padding: 16px;
+    user-select: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    font-size: 28px;
+}
+
+#sound-toggle {
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.apples {
+    font-size: 44px;
+    max-width: 220px;
+    line-height: 1.2;
+}
+
+.sign {
+    font-size: 56px;
+}
+
+.equation {
+    font-size: 64px;
+    margin: 16px 0;
+}
+
+#choices {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+#choices button {
+    font-size: 56px;
+    width: 120px;
+    height: 120px;
+    border: 4px solid #d2691e;
+    border-radius: 24px;
+    background: white;
+    cursor: pointer;
+}
+
+#choices button:active {
+    transform: scale(0.92);
+}
+
+#choices button.wrong {
+    background: #ffd6d6;
+    opacity: 0.5;
+}
+
+#choices button.right {
+    background: #c8f7c5;
+}
+
+#message {
+    font-size: 36px;
+    color: #d2691e;
+    min-height: 48px;
+}
+
+#result h1 {
+    font-size: 48px;
+}
+
+#result-stars {
+    font-size: 40px;
+}
+
+#restart {
+    font-size: 36px;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 24px;
+    background: #ffb300;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 맨 위 메뉴 (사과 더하기 / 세로셈 연습) */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.menu a {
+    font-size: 20px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    color: #8b5a2b;
+    text-decoration: none;
+}
+
+.menu a.active {
+    background: #ffb300;
+    color: black;
+    font-weight: bold;
+}

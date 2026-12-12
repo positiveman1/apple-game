@@ -17,3 +17,10 @@ desktop.ini
 node_modules/
 dist/
 build/
+
+# local doc
+docs/
+
+# Next.js
+.next/
+out/

@@ -1,40 +1,46 @@
 name: Deploy to GitHub Pages
 
-# main 브랜치에 올리면 자동으로 웹에 배포된다
+# main 브랜치에 올리면 자동으로 빌드해서 웹에 배포한다
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+    push:
+        branches: [main]
+    workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+    contents: read
+    pages: write
+    id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+    group: pages
+    cancel-in-progress: true
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
+    deploy:
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - uses: actions/checkout@v4
 
-      # src 폴더를 웹 폴더(_site)로 복사하고,
-      # 맨 위 주소로 들어오면 게임 페이지(resource/index.html)로 보내는 index.html을 만든다
-      - name: Build site
-        run: |
-          mkdir _site
-          cp -r src/main src/resource _site/
-          echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=resource/index.html"><a href="resource/index.html">게임 시작</a>' > _site/index.html
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+            - run: npm ci
+
+            # Next.js 를 빌드하면 out 폴더에 서버 없이 올릴 수 있는 파일들이 만들어진다.
+            # BASE_PATH: GitHub Pages 주소는 .../저장소이름/ 이므로 그 이름을 알려 준다.
+            - name: Build
+              run: npm run build
+              env:
+                  BASE_PATH: /${{ github.event.repository.name }}
+
+            - uses: actions/configure-pages@v5
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: out
+            - id: deployment
+              uses: actions/deploy-pages@v4
