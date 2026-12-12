@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사과 더하기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 위쪽: 몇 번째 문제인지, 별 몇 개인지 -->
+  <header>
+    <span>문제 <span id="question-number">1</span> / <span id="total-questions">10</span></span>
+    <button id="sound-toggle" aria-label="소리 켜기/끄기">🔊</button>
+    <span>⭐ <span id="score">0</span>개</span>
+  </header>
+
+  <!-- 문제 그림과 식 -->
+  <main id="game">
+    <div class="picture">
+      <span id="left-apples" class="apples"></span>
+      <span class="sign">+</span>
+      <span id="right-apples" class="apples"></span>
+    </div>
+    <p id="equation" class="equation"></p>
+
+    <!-- 답 버튼 3개가 여기에 들어간다 -->
+    <div id="choices"></div>
+
+    <p id="message"></p>
+  </main>
+
+  <!-- 게임이 끝나면 나오는 화면 -->
+  <section id="result" hidden>
+    <h1 id="result-title"></h1>
+    <p id="result-stars"></p>
+    <button id="restart">다시 하기</button>
+  </section>
+
+  <script src="../main/sound.js"></script>
+  <script src="../main/game.js"></script>
+</body>
+</html>
