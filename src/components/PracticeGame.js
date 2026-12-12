@@ -8,7 +8,7 @@ import Keypad from "./Keypad";
 import ResultScreen from "./ResultScreen";
 import { MINUS_SIGN, PLUS_SIGN, TOTAL_QUESTIONS, makeProblem, readAnswer } from "@/lib/verticalProblem";
 import { playCorrect, playFinish, playWrong } from "@/lib/sound";
-import "./practice.css";
+import "@/styles/practice.css";
 
 export default function PracticeGame() {
     // ===== 게임이 기억하는 것들 (state) =====
