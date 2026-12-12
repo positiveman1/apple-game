@@ -37,7 +37,9 @@ header {
   line-height: 1.2;
 }
 
-.sign { font-size: 56px; }
+.sign {
+  font-size: 56px;
+}
 
 .equation {
   font-size: 64px;
@@ -60,14 +62,18 @@ header {
   cursor: pointer;
 }
 
-#choices button:active { transform: scale(0.92); }
+#choices button:active {
+  transform: scale(0.92);
+}
 
 #choices button.wrong {
   background: #ffd6d6;
   opacity: 0.5;
 }
 
-#choices button.right { background: #c8f7c5; }
+#choices button.right {
+  background: #c8f7c5;
+}
 
 #message {
   font-size: 36px;
@@ -75,8 +81,13 @@ header {
   min-height: 48px;
 }
 
-#result h1 { font-size: 48px; }
-#result-stars { font-size: 40px; }
+#result h1 {
+  font-size: 48px;
+}
+
+#result-stars {
+  font-size: 40px;
+}
 
 #restart {
   font-size: 36px;
@@ -87,4 +98,6 @@ header {
   cursor: pointer;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
