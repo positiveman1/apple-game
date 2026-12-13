@@ -1,0 +1,207 @@
+/* 영어 단어 시험 화면의 모양 */
+#vocab-import,
+#vocab-menu,
+#vocab-review,
+#vocab-quiz {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.hint {
+    color: #8b5a2b;
+    font-size: 16px;
+}
+
+.vocab-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.action.upload {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.action.primary {
+    background: #ffb300;
+}
+
+#vocab-busy {
+    font-size: 20px;
+    color: #d2691e;
+}
+
+#vocab-error {
+    color: #c0392b;
+    font-size: 18px;
+}
+
+#vocab-text {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 8px;
+}
+
+details {
+    margin: 20px 0;
+    text-align: left;
+}
+
+summary {
+    cursor: pointer;
+    color: #8b5a2b;
+}
+
+/* 시험 범위 고르기 */
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.pair {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 8px;
+    font-size: 22px;
+    border: 4px solid #d2691e;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+}
+
+.pair span {
+    font-size: 16px;
+    color: #8b5a2b;
+}
+
+/* 시험 */
+.pair-label {
+    color: #8b5a2b;
+    margin: 0;
+}
+
+#vocab-ko {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 12px 0;
+    word-break: keep-all;
+}
+
+.how {
+    color: #8b5a2b;
+}
+
+#vocab-input {
+    font-size: 36px;
+    width: 80%;
+    max-width: 420px;
+    padding: 8px 12px;
+    border: 4px solid #d2691e;
+    border-radius: 16px;
+    text-align: center;
+}
+
+#vocab-submit {
+    display: block;
+    margin: 16px auto 0;
+    font-size: 28px;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 20px;
+    background: #ffb300;
+    cursor: pointer;
+}
+
+#vocab-submit:disabled {
+    opacity: 0.5;
+}
+
+.vocab-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.vocab-choices button {
+    font-size: 26px;
+    padding: 18px 8px;
+    border: 4px solid #d2691e;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+}
+
+.vocab-choices button.right {
+    background: #c8f7c5;
+}
+
+.vocab-choices button.wrong {
+    background: #ffd6d6;
+}
+
+/* 결과의 틀린 문제 목록 */
+.wrong-list table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 20px;
+}
+
+.wrong-list td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #e0c9a0;
+}
+
+.wrong-list .ans {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.wrong-list .mine {
+    color: #c0392b;
+    text-decoration: line-through;
+}
+
+/* 단어장 확인하고 고치기 */
+#vocab-review .unit {
+    text-align: left;
+    margin: 16px 0;
+}
+
+#vocab-review h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+#vocab-review h2 span {
+    font-weight: normal;
+    color: #8b5a2b;
+}
+
+#vocab-review h2 em {
+    color: #c0392b;
+    font-size: 14px;
+}
+
+#vocab-review .row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+#vocab-review input {
+    font-size: 16px;
+    padding: 6px;
+    min-width: 0;
+}
+
+#vocab-review .del,
+#vocab-review .add {
+    cursor: pointer;
+}
