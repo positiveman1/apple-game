@@ -12,6 +12,7 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH;
 
 const MENU = [
     { href: "/", label: "🍎 사과 더하기" },
+    { href: "/tangerine/", label: "🍊 귤 더하기·빼기" },
     { href: "/practice/", label: "✏️ 세로셈 연습" },
     { href: "/vocab/", label: "📖 영어 단어 시험" },
 ];
