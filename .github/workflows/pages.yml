@@ -16,11 +16,9 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
-    deploy:
+    # 1단계: 빌드해서 올릴 파일 묶음(artifact)을 만든다
+    build:
         runs-on: ubuntu-latest
-        environment:
-            name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
         steps:
             - uses: actions/checkout@v4
 
@@ -42,5 +40,14 @@ jobs:
             - uses: actions/upload-pages-artifact@v3
               with:
                   path: out
+
+    # 2단계: 1단계에서 만든 파일 묶음을 웹에 올린다
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
             - id: deployment
               uses: actions/deploy-pages@v4
