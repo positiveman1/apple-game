@@ -12,6 +12,8 @@ const nextConfig = {
     basePath: basePath,
     // 화면 코드(NavMenu)에서도 이 값을 쓸 수 있게 알려 준다
     env: { NEXT_PUBLIC_BASE_PATH: basePath },
+    // 같은 와이파이의 휴대폰에서 개발 서버(npm run dev)에 접속할 수 있게 허용하는 주소 (배포에는 영향 없음)
+    allowedDevOrigins: ["192.168.35.193"],
 };
 
 export default nextConfig;

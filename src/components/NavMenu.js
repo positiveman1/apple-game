@@ -10,11 +10,13 @@ import { usePathname } from "next/navigation";
 // GitHub Pages 에서는 주소 앞에 "/저장소이름" 이 붙는다 (next.config.mjs 참고)
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH;
 
+// icon: 그림 / label: 이름. 좁은 화면(휴대폰)에서는 지금 보는 메뉴만 이름을 보여 주고, 나머지는 그림만 보여 줘서 한 줄에 들어가게 한다.
 const MENU = [
-    { href: "/", label: "🍎 사과 더하기" },
-    { href: "/tangerine/", label: "🍊 귤 더하기·빼기" },
-    { href: "/practice/", label: "✏️ 세로셈 연습" },
-    { href: "/vocab/", label: "📖 영어 단어 시험" },
+    { href: "/", icon: "🍎", label: "사과 더하기" },
+    { href: "/tangerine/", icon: "🍊", label: "귤 더하기·빼기" },
+    { href: "/practice/", icon: "✏️", label: "세로셈 연습" },
+    { href: "/vocab/", icon: "📖", label: "영어 단어 시험" },
+    { href: "/maze/", icon: "🐱", label: "미로 탈출" },
 ];
 
 // 주소 끝의 "/" 를 떼고 비교하기 위한 도우미
@@ -31,9 +33,10 @@ export default function NavMenu() {
                 <a
                     key={item.href}
                     href={BASE_PATH + item.href}
+                    aria-label={item.label}
                     className={clean(pathname) === clean(item.href) ? "active" : ""}
                 >
-                    {item.label}
+                    <span className="icon">{item.icon}</span> <span className="text">{item.label}</span>
                 </a>
             ))}
         </nav>
