@@ -1,52 +1,41 @@
 "use client";
 
 // 세로셈 연습: 2~3자리 수의 덧셈·뺄셈을 숫자 2~3개로 연습한다
+// (한 판의 진행은 useQuizRound 훅이, 문제는 lib/practice/problem.js 가 맡는다. 이 파일은 세로셈 판 그리기와 칸 채우기)
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import GameHeader from "./GameHeader";
+import GameHeader from "../common/GameHeader";
 import Keypad from "./Keypad";
-import ResultScreen from "./ResultScreen";
-import { MINUS_SIGN, PLUS_SIGN, TOTAL_QUESTIONS, makeProblem, readAnswer } from "@/lib/verticalProblem";
-import { playCorrect, playFinish, playWrong } from "@/lib/sound";
+import ResultScreen from "../common/ResultScreen";
+import useQuizRound from "@/hooks/useQuizRound";
+import { MINUS_SIGN, PLUS_SIGN, TOTAL_QUESTIONS, makeProblem, readAnswer } from "@/lib/practice/problem";
 import "@/styles/practice.css";
 
+const AUTO_NEXT = { rightDelay: 1200, wrongDelay: 3000 }; // 확인한 뒤 다음 문제로 저절로 넘어가기까지 (ms). 틀리면 정답을 볼 시간이 더 길다
+
 export default function PracticeGame() {
-    // ===== 게임이 기억하는 것들 (state) =====
+    const quiz = useQuizRound({ total: TOTAL_QUESTIONS, autoNext: AUTO_NEXT }); // 문제는 아래에서 직접 만든다 (칸 채우기와 함께 쓰므로)
+    const verdict = quiz.result; // 채점 결과: null(아직) / "right" / "wrong"
+
+    // ===== 이 게임만 기억하는 것들 (state) =====
     // 문제는 무작위라서, 서버에서 미리 만들 때는 비워 두고(null) 브라우저에서 채운다.
-    const [problem, setProblem] = useState(null); // 지금 문제 (lib/verticalProblem.js 참고)
+    const [problem, setProblem] = useState(null); // 지금 문제 (lib/practice/problem.js 참고)
     const [memo, setMemo] = useState([]); // 맨 윗줄 메모 칸에 적힌 글자들
     const [answer, setAnswer] = useState([]); // 맨 아랫줄 답 칸에 적힌 글자들
-    const [questionNumber, setQuestionNumber] = useState(1); // 지금 몇 번째 문제인지
-    const [score, setScore] = useState(0); // 맞힌 개수 = 별 개수
-    const [verdict, setVerdict] = useState(null); // 채점 결과: null(아직) / "right" / "wrong"
     const [message, setMessage] = useState("");
     const [target, setTarget] = useState(null); // 숫자판으로 채우는 중인 칸: { kind: "memo" | "answer", index: 몇 번째 }
-    const [finished, setFinished] = useState(false); // 한 판이 끝났는지
     const usedKeys = useRef(new Set()); // 이번 판에 이미 나온 문제들 (화면과 상관없이 기억만 한다)
 
-    // 새 문제 하나를 화면에 보여준다
-    function showNewProblem() {
+    // 문제가 바뀔 때마다(새 판 시작 포함) 새 문제를 보여 준다
+    useEffect(() => {
+        if (quiz.step === 0) return;
+        if (quiz.index === 0) usedKeys.current = new Set(); // 새 판이면 나온 문제 기록을 비운다
         const next = makeProblem(usedKeys.current);
         setProblem(next);
         setMemo(Array(next.columns - 1).fill(""));
         setAnswer(Array(next.columns).fill(""));
-        setVerdict(null);
         setMessage("");
-    }
-
-    // 게임 처음 시작 (또는 다시 하기)
-    function startGame() {
-        usedKeys.current = new Set();
-        setScore(0);
-        setQuestionNumber(1);
-        setFinished(false);
-        showNewProblem();
-    }
-
-    // 브라우저에 화면이 나타나면 처음 한 번 게임을 시작한다
-    useEffect(() => {
-        startGame();
-    }, []);
+    }, [quiz.step]);
 
     // 칸을 눌렀을 때 숫자판을 연다
     function openKeypad(kind, index) {
@@ -66,18 +55,9 @@ export default function PracticeGame() {
         setTarget(null);
     }
 
-    // "확인" 버튼: 아직 확인 전이면 답을 채점하고, 확인했으면 다음 문제로 간다
+    // "확인" 버튼: 답을 채점한다. (잠깐 뒤 다음 문제로 저절로 넘어간다)
     function onCheckButton() {
-        if (verdict !== null) {
-            if (questionNumber >= TOTAL_QUESTIONS) {
-                setFinished(true);
-                playFinish();
-            } else {
-                setQuestionNumber(questionNumber + 1);
-                showNewProblem();
-            }
-            return;
-        }
+        if (verdict !== null) return;
 
         const reply = readAnswer(answer);
         if (reply.error) {
@@ -85,31 +65,19 @@ export default function PracticeGame() {
             return;
         }
 
-        if (reply.value === problem.answer) {
-            setVerdict("right");
-            setScore(score + 1);
-            setMessage("정답! 잘했어요 🎉");
-            playCorrect();
-        } else {
-            setVerdict("wrong");
-            setMessage(`틀렸어요 😢 정답은 ${problem.answer} 이에요`);
-            playWrong();
-        }
-    }
-
-    let checkLabel = "확인";
-    if (verdict !== null) {
-        checkLabel = questionNumber >= TOTAL_QUESTIONS ? "결과 보기" : "다음 문제";
+        const right = reply.value === problem.answer;
+        quiz.answer(right);
+        setMessage(right ? "정답! 잘했어요 🎉" : `틀렸어요 😢 정답은 ${problem.answer} 이에요`);
     }
 
     const digitColumns = problem === null ? 0 : problem.columns - 1; // 숫자가 들어가는 칸 수 (맨 왼쪽 한 칸은 부호 자리)
 
     return (
         <>
-            <GameHeader questionNumber={questionNumber} total={TOTAL_QUESTIONS} score={score} />
+            <GameHeader questionNumber={quiz.number} total={quiz.total} score={quiz.score} />
 
-            {finished ? (
-                <ResultScreen total={TOTAL_QUESTIONS} score={score} onRestart={startGame} />
+            {quiz.finished ? (
+                <ResultScreen total={quiz.total} score={quiz.score} onRestart={quiz.restart} />
             ) : (
                 <main id="game">
                     <p className="hint">칸을 누르면 숫자를 고를 수 있어요</p>
@@ -173,8 +141,8 @@ export default function PracticeGame() {
                     )}
 
                     <p id="message">{message}</p>
-                    <button id="check" className="action" onClick={onCheckButton}>
-                        {checkLabel}
+                    <button id="check" className="action" onClick={onCheckButton} disabled={verdict !== null}>
+                        확인
                     </button>
                 </main>
             )}

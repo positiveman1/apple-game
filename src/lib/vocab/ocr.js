@@ -3,7 +3,7 @@
 // 사진은 서버로 보내지 않고, 이 브라우저 안에서만 처리한다.
 
 import { cleanImage } from "./imageClean";
-import { extractUnits } from "./vocabExtract";
+import { extractUnits } from "./extract";
 
 // 사진 파일 → { rgba, width, height }
 // 사진 크기가 제각각이라, 가로를 항상 PHOTO_WIDTH 로 맞춘다.

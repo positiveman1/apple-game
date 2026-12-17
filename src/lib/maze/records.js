@@ -3,16 +3,13 @@
 // 난이도마다 따로 저장한다. 예) { easy: { score: 640, time: 41.2, moves: 70 }, "custom-12": {...} }
 //   score: 가장 높은 점수 / time: 가장 빨리 끝낸 시간(초) / moves: 가장 적게 움직인 횟수
 
+import { readStored, writeStored } from "../storage";
+
 const KEY = "maze-records";
 
 function loadAll() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(KEY));
-        if (saved && typeof saved === "object") return saved;
-    } catch (error) {
-        // 저장된 글이 망가졌으면 없는 것으로 본다
-    }
-    return {};
+    const saved = readStored(KEY, {});
+    return typeof saved === "object" && !Array.isArray(saved) ? saved : {};
 }
 
 // 난이도 하나의 최고 기록 (없으면 null)
@@ -39,10 +36,6 @@ export function submitResult(levelKey, result) {
         time: broke.time ? result.time : old.time,
         moves: broke.moves ? result.moves : old.moves,
     };
-    try {
-        localStorage.setItem(KEY, JSON.stringify(all));
-    } catch (error) {
-        // 저장 공간이 없어도 게임은 계속된다
-    }
+    writeStored(KEY, all); // 저장 공간이 없어도 게임은 계속된다
     return broke;
 }

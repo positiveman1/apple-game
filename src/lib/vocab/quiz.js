@@ -1,6 +1,6 @@
 // 영어 단어 시험의 문제 만들기와 채점
 
-import { shuffle } from "./random";
+import { shuffle } from "../random";
 
 export const QUESTIONS_PER_TEST = 10;
 

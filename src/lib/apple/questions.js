@@ -1,6 +1,6 @@
 // 사과 더하기 게임의 문제를 만드는 파일
 
-import { randomInt, shuffle } from "./random";
+import { randomInt, shuffle } from "../random";
 
 // ===== 설정값: 여기 숫자를 바꾸면 게임이 달라진다 =====
 export const TOTAL_QUESTIONS = 10; // 한 판에 풀 문제 수

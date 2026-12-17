@@ -1,6 +1,6 @@
 // 세로셈 연습의 문제를 만들고 답을 읽는 파일
 
-import { randomInt } from "./random";
+import { randomInt } from "../random";
 
 // ===== 설정값: 여기 숫자를 바꾸면 문제가 달라진다 =====
 export const TOTAL_QUESTIONS = 10; // 한 판에 풀 문제 수

@@ -12,7 +12,7 @@
 //
 // 출발은 왼쪽 위 칸 (0, 0), 출구는 오른쪽 아래 칸 (n-1, n-1) 이다.
 
-import { randomInt, shuffle } from "./random";
+import { randomInt, shuffle } from "../random";
 
 const DIRECTIONS = [
     [0, -1], // 위
