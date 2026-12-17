@@ -222,7 +222,8 @@ function step(game, h) {
         }
     }
     for (const h of game.map.hazards) {
-        if (overlapX(box, h) >= SPIKE_OVERLAP && p.y > h.tip + SPIKE_MARGIN) {
+        // 침은 발이 침 끝보다 아래이면서, 머리가 침 바닥보다 위일 때만 찌른다. (윗길 침 밑을 지나는 아랫길은 안전)
+        if (overlapX(box, h) >= SPIKE_OVERLAP && p.y > h.tip + SPIKE_MARGIN && box.top < h.base - SPIKE_MARGIN) {
             die(game, "spike");
             return;
         }

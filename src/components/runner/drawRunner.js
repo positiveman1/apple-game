@@ -96,6 +96,7 @@ function drawGround(ctx, game, camera) {
             drawGroundPiece(ctx, s, x, w);
         } else if (s.kind === "block") {
             drawBlock(ctx, x, s.top, w - 1, s.base - s.top, s.spiky);
+            if (s.wall) drawDeadEndSign(ctx, s.signX - camera, s.base);
         } else {
             drawPlatform(ctx, s, x, w - 1);
         }
@@ -178,6 +179,26 @@ function drawHazards(ctx, game, camera) {
             ctx.stroke();
         }
     }
+}
+
+// 막다른 길 표지판: 벽 앞쪽 발판 위에 서서 "이 길은 막혀 있어요" 라고 알려 준다
+function drawDeadEndSign(ctx, x, baseY) {
+    if (x < -40 || x > VIEW_W + 40) return;
+    ctx.fillStyle = PLANK;
+    ctx.fillRect(x - 2, baseY - 30, 4, 30);
+    ctx.fillStyle = "#fff3d6";
+    ctx.strokeStyle = PLANK;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x - 30, baseY - 62, 60, 36, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#d84e22";
+    ctx.textAlign = "center";
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillText("✕", x, baseY - 44);
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText("막다른 길", x, baseY - 30);
 }
 
 // 거미줄(땅 위)과 나뭇가지(공중): 걸리면 속도가 줄어든다. 한 번 걸린 것은 흐려진다.

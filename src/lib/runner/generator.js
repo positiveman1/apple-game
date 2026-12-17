@@ -253,6 +253,7 @@ function addFork(map, level, jump, rest) {
         wall = {
             kind: "block",
             wall: true,
+            signX: holes[0].x - 0.45 * jump, // 표지판 위치 (구멍 앞)
             x: wallX,
             w: WALL_W,
             top: platformTop - WALL_H,
