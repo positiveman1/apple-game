@@ -17,6 +17,7 @@ const MENU = [
     { href: "/practice/", icon: "✏️", label: "세로셈 연습" },
     { href: "/vocab/", icon: "📖", label: "영어 단어 시험" },
     { href: "/maze/", icon: "🐱", label: "미로 탈출" },
+    { href: "/runner/", icon: "🏃", label: "원 버튼 런" },
 ];
 
 // 주소 끝의 "/" 를 떼고 비교하기 위한 도우미

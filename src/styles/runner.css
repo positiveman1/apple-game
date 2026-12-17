@@ -1,0 +1,251 @@
+/* 원 버튼 런 게임의 모양 */
+
+#runner,
+#runner-menu {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+#runner button,
+#runner-menu button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ===== 공통 버튼 ===== */
+.runner-small {
+    font-size: 18px;
+    padding: 6px 14px;
+    border: 2px solid #d2691e;
+    border-radius: 14px;
+    background: white;
+    color: #6b4423;
+}
+
+.runner-small:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.runner-main {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 16px;
+    background: #ffb300;
+    color: #3b2a14;
+    box-shadow: 0 3px 0 #d98f00;
+}
+
+.runner-main:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d98f00;
+}
+
+/* ===== 난이도 고르기 ===== */
+#runner-menu h1 {
+    text-align: center;
+}
+
+.runner-help {
+    text-align: center;
+    color: #6b4423;
+}
+
+.runner-levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.runner-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 8px;
+    border: 3px solid #3d3a7c;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 4px 0 #3d3a7c;
+    transition: transform 0.1s;
+}
+
+.runner-level:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3d3a7c;
+}
+
+.runner-level .emoji {
+    font-size: 44px;
+}
+
+.runner-level strong {
+    font-size: 24px;
+}
+
+.runner-level > span:not(.emoji) {
+    font-size: 13px;
+    color: #6b4423;
+    text-align: center;
+    padding: 0 4px;
+}
+
+.runner-level .best {
+    color: #8b5a2b;
+    font-size: 14px;
+}
+
+.runner-rules {
+    list-style: none;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: white;
+    color: #6b4423;
+    line-height: 1.9;
+}
+
+/* ===== 게임 화면 ===== */
+#runner-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 6px 0;
+    font-size: clamp(13px, 3.8vw, 22px);
+    font-variant-numeric: tabular-nums;
+}
+
+#runner-hud .stat {
+    white-space: nowrap;
+}
+
+#runner-hud .runner-small {
+    padding: 3px 9px;
+    font-size: 16px;
+}
+
+#runner-hud .buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.runner-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 0 #3d3a7c;
+    background: #9ad9ff;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#runner-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none; /* 화면을 눌렀을 때 스크롤·확대가 일어나지 않게 */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.runner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 248, 225, 0.55);
+    animation: runner-fade 0.25s ease-out;
+}
+
+.runner-overlay.passive {
+    pointer-events: none; /* 안내 글만 보이고, 화면을 누르면 그대로 아래 캔버스에 전달된다 */
+    background: rgba(255, 248, 225, 0.35);
+}
+
+.runner-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #3b2a14;
+    text-align: center;
+}
+
+.runner-hint strong {
+    font-size: clamp(20px, 5vw, 30px);
+}
+
+.runner-hint small {
+    color: #8b5a2b;
+}
+
+.runner-card {
+    min-width: min(80%, 320px);
+    padding: 18px 22px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 6px 0 rgba(61, 58, 124, 0.35);
+    text-align: center;
+    animation: runner-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.runner-card h2 {
+    margin: 0 0 6px;
+}
+
+.runner-card .big {
+    margin: 0;
+    font-size: clamp(34px, 9vw, 52px);
+    font-weight: bold;
+    color: #d2691e;
+}
+
+.runner-card ul {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+    line-height: 1.8;
+}
+
+.runner-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.runner-tip {
+    margin: 10px 0;
+    text-align: center;
+    color: #8b5a2b;
+    font-size: 14px;
+}
+
+@keyframes runner-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes runner-pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .runner-levels {
+        grid-template-columns: 1fr;
+    }
+}

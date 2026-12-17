@@ -71,3 +71,21 @@ export function playFinish() {
     playTone(784, 0.36, 0.2, "sine", 0.3);
     playTone(1047, 0.54, 0.5, "sine", 0.3);
 }
+
+// 점프: 짧고 가벼운 "뽕"
+export function playJump() {
+    playTone(440, 0, 0.09, "sine", 0.12);
+    playTone(660, 0.04, 0.09, "sine", 0.1);
+}
+
+// 별을 먹었을 때: 반짝이는 "띠링"
+export function playStar() {
+    playTone(988, 0, 0.1, "sine", 0.18);
+    playTone(1319, 0.07, 0.16, "sine", 0.18);
+}
+
+// 거미줄·나뭇가지에 걸렸을 때: 낮고 둔한 소리
+export function playSlow() {
+    playTone(220, 0, 0.18, "triangle", 0.2);
+    playTone(165, 0.08, 0.22, "triangle", 0.2);
+}
